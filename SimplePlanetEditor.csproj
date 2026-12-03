@@ -1,0 +1,42 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Simple Planet Editor (SPE) for Kerbal Space Program 1.12
+    Build:  build.bat   (or: dotnet build -c Release -p:KSPDIR="path to KSP")
+  -->
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <AssemblyName>SimplePlanetEditor</AssemblyName>
+    <RootNamespace>SimplePlanetEditor</RootNamespace>
+    <LangVersion>7.3</LangVersion>
+    <Version>0.3.0</Version>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <KSPDIR Condition="'$(KSPDIR)' == ''">C:\Program Files (x86)\Steam\steamapps\common\Kerbal Space Program</KSPDIR>
+    <ManagedDir>$(KSPDIR)\KSP_x64_Data\Managed</ManagedDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="**\*.cs" />
+    <Compile Include="Source\**\*.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- lets .NET Framework 4.7.2 projects build without Visual Studio -->
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="Assembly-CSharp"><HintPath>$(ManagedDir)\Assembly-CSharp.dll</HintPath><Private>False</Private></Reference>
+    <!-- all Unity modules (Animation, UI, Physics ...) -->
+    <Reference Include="$(ManagedDir)\UnityEngine*.dll"><Private>False</Private></Reference>
+    <!-- Harmony (HarmonyKSP), needed for ring science zones -->
+    <Reference Include="0Harmony"><HintPath>$(KSPDIR)\GameData\000_Harmony\0Harmony.dll</HintPath><Private>False</Private></Reference>
+    <Reference Include="Assembly-CSharp-firstpass"><HintPath>$(ManagedDir)\Assembly-CSharp-firstpass.dll</HintPath><Private>False</Private></Reference>
+  </ItemGroup>
+
+  <!-- after building, put the .dll into GameData\SimplePlanetEditor\Plugins -->
+  <Target Name="CopyToGameData" AfterTargets="Build">
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(MSBuildProjectDirectory)\GameData\SimplePlanetEditor\Plugins" />
+  </Target>
+</Project>

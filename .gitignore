@@ -1,0 +1,17 @@
+# build output
+bin/
+obj/
+build_log.txt
+*.zip
+GameData/SimplePlanetEditor/Plugins/*.dll
+GameData/SimplePlanetEditor/Plugins/*.pdb
+
+# things created while playing (your own planets)
+GameData/SimplePlanetEditor/Bodies/
+GameData/SimplePlanetEditor/PluginData/
+GameData/SimplePlanetEditor/Textures/*_paint_*.png
+
+# editors
+.vs/
+.vscode/
+*.user
